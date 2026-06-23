@@ -1,33 +1,58 @@
 import { Tabs } from 'expo-router';
-import React from 'react';
-
-import { HapticTab } from '@/components/haptic-tab';
-import { IconSymbol } from '@/components/ui/icon-symbol';
-import { Colors } from '@/constants/theme';
-import { useColorScheme } from '@/hooks/use-color-scheme';
+import { StyleSheet } from 'react-native';
+import { Feather } from '@expo/vector-icons'; // IMPORTING THE ICONS
 
 export default function TabLayout() {
-  const colorScheme = useColorScheme();
-
   return (
     <Tabs
       screenOptions={{
-        tabBarActiveTintColor: Colors[colorScheme ?? 'light'].tint,
-        headerShown: false,
-        tabBarButton: HapticTab,
-      }}>
+        headerShown: false, 
+        tabBarActiveTintColor: '#EA580C',   // Saffron for active tab
+        tabBarInactiveTintColor: '#94A3B8', // Slate for inactive tab
+        tabBarStyle: {
+          position: 'absolute',
+          backgroundColor: '#FFFFFF',
+          bottom: 0,                  
+          marginBottom: 0,           
+          left: 20,                   
+          right: 20,                  
+          borderRadius: 24,           
+          height: 65,                 
+          borderTopWidth: 0,          
+          paddingBottom: 8,           
+          paddingTop: 8,
+          shadowColor: '#0F172A',
+          shadowOpacity: 0.08,
+          shadowRadius: 20,
+          shadowOffset: { width: 0, height: 10 },
+          elevation: 10,
+        },
+        tabBarLabelStyle: {
+          fontSize: 12,
+          fontWeight: '700',
+          marginTop: -5,
+        }
+      }}
+    >
+      {/* TAB 1: The Main Home Screen (your index.tsx file) */}
       <Tabs.Screen
         name="index"
         options={{
           title: 'Home',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="house.fill" color={color} />,
+          tabBarIcon: ({ color }) => (
+            <Feather name="home" size={24} color={color} />
+          ),
         }}
       />
+
+      {/* TAB 2: A placeholder for future bookings */}
       <Tabs.Screen
-        name="explore"
+        name="bookings" // You can create a bookings.tsx file later for this!
         options={{
-          title: 'Explore',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="paperplane.fill" color={color} />,
+          title: 'My Bookings',
+          tabBarIcon: ({ color }) => (
+            <Feather name="calendar" size={24} color={color} />
+          ),
         }}
       />
     </Tabs>
